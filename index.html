@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Madi Jackson — UGC &amp; Travel Storytelling</title>
+  <title>Madi Jackson — UGC, Content &amp; Writing Portfolio</title>
   <style>
     :root {
       --bg: #faf9f6;
@@ -41,12 +41,21 @@
       flex-wrap: wrap;
     }
     .nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
-    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; }
     main { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
     section { padding: 64px 0; border-bottom: 1px solid var(--border); }
     h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.12; margin: 0 0 16px; }
-    h2 { font-size: 1.6rem; margin: 0 0 12px; }
+    h2 { font-size: 1.65rem; margin: 0 0 10px; }
+    h3 { font-size: 1.15rem; margin: 0 0 8px; }
     p { color: var(--muted); margin: 0 0 14px; }
+    .eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
     .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
     .btn {
       display: inline-block;
@@ -58,6 +67,25 @@
     }
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-secondary { background: transparent; color: var(--accent); }
+
+    /* Past Clients Strip */
+    .client-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .client-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 14px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -69,6 +97,8 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
+      display: flex;
+      flex-direction: column;
     }
     .poster-btn {
       position: relative;
@@ -94,17 +124,18 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: 60px;
-      height: 60px;
+      width: 58px;
+      height: 58px;
       border-radius: 999px;
       background: rgba(27, 27, 27, 0.82);
       color: #fff;
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       border: 2px solid rgba(255, 255, 255, 0.85);
     }
-    .fallback-link { font-size: 0.875rem; color: var(--accent); }
+    .meta { font-size: 0.82rem; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+    .fallback-link { font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-top: auto; }
     footer { padding: 40px 20px 64px; text-align: center; color: var(--muted); font-size: 0.9rem; }
 
     /* Modal Lightbox */
@@ -173,8 +204,10 @@
     <nav class="nav">
       <a href="#top"><strong>Madi Jackson</strong></a>
       <div class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#audiences">Who It's For</a>
+        <a href="#clients">Clients</a>
+        <a href="#content">Content</a>
+        <a href="#ugc">UGC</a>
+        <a href="#writing">Writing</a>
         <a href="#media-kit">Media Kit</a>
         <a href="#about">About</a>
       </div>
@@ -183,41 +216,54 @@
 
   <main id="top">
     <section>
-      <h1>UGC &amp; destination storytelling built to convert.</h1>
+      <div class="eyebrow">UGC · Content · Editorial Writing</div>
+      <h1>Storytelling built for brands, tourism boards &amp; travelers.</h1>
       <p>
-        Single-scroll portfolio for brands, tourism boards, and travelers—swap in your hero
-        positioning line here.
+        Single-scroll portfolio—swap in your positioning line, download the media kit, or jump straight
+        to video and written samples.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="REPLACE_GOOGLE_DRIVE_MEDIA_KIT_URL" target="_blank" rel="noopener">
           Download Media Kit (PDF)
         </a>
-        <a class="btn btn-secondary" href="#work">Watch Selected Clips</a>
+        <a class="btn btn-secondary" href="#ugc">Explore UGC &amp; Content</a>
       </div>
     </section>
 
-    <section id="work">
-      <h2>Selected Clips</h2>
-      <p>
-        Add a poster image for each card (for example, <code>assets/clip-1.jpg</code>) and replace
-        each <code>FILE_ID</code>. Clicking opens a lightbox player; the link below stays as a backup.
-      </p>
+    <section id="clients">
+      <div class="eyebrow">Selected Collaborations</div>
+      <h2>Past Clients</h2>
+      <p>Replace these names with brands, tourism boards, or publications (or swap in logo images).</p>
+      <div class="client-grid">
+        <div class="client-pill">REPLACE_CLIENT_1</div>
+        <div class="client-pill">REPLACE_CLIENT_2</div>
+        <div class="client-pill">REPLACE_CLIENT_3</div>
+        <div class="client-pill">REPLACE_CLIENT_4</div>
+        <div class="client-pill">REPLACE_CLIENT_5</div>
+        <div class="client-pill">REPLACE_CLIENT_6</div>
+      </div>
+    </section>
+
+    <section id="content">
+      <div class="eyebrow">Portfolio 01</div>
+      <h2>Content Portfolio</h2>
+      <p>Destination stories, press-trip recaps, and organic social series hosted in Google Drive.</p>
       <div class="grid-3">
         <article class="card">
           <button
             type="button"
             class="poster-btn"
-            data-src="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_1/preview"
-            data-view-url="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_1/view"
-            data-title="Clip 1 Title"
-            aria-label="Open Clip 1 in lightbox"
+            data-src="https://drive.google.com/file/d/1O6y6SOAaMRA31_tUxV3pNCvymR4lLpbo/preview"
+            data-view-url="https://drive.google.com/file/d/1O6y6SOAaMRA31_tUxV3pNCvymR4lLpbo/view"
+            data-title="Touro Synagogue New Orleans"
+            aria-label="Open Content Piece 1 in lightbox"
           >
-            <img class="poster-img" src="REPLACE_POSTER_IMAGE_1.jpg" alt="Still frame from Clip 1" />
+            <img class="poster-img" src="https://drive.google.com/file/d/1ywprkgknLFDmecAfygx-H3628Un-Ba0z/view?usp=drive_link" alt="Still frame from Touro Synagogue New Orleans" />
             <span class="play-btn" aria-hidden="true">&#9654;</span>
           </button>
-          <strong>Clip 1 Title</strong>
-          <p>Short note on format, hook, or destination.</p>
-          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_1/view" target="_blank" rel="noopener">
+          <strong>Content Piece 1</strong>
+          <p>Short note on destination, format, or campaign angle.</p>
+          <a class="fallback-link" href="https://drive.google.com/file/d/1O6y6SOAaMRA31_tUxV3pNCvymR4lLpbo/view" target="_blank" rel="noopener">
             Watch on Google Drive
           </a>
         </article>
@@ -226,17 +272,17 @@
           <button
             type="button"
             class="poster-btn"
-            data-src="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_2/preview"
-            data-view-url="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_2/view"
-            data-title="Clip 2 Title"
-            aria-label="Open Clip 2 in lightbox"
+            data-src="https://drive.google.com/file/d/REPLACE_CONTENT_DRIVE_ID_2/preview"
+            data-view-url="https://drive.google.com/file/d/REPLACE_CONTENT_DRIVE_ID_2/view"
+            data-title="Content Piece 2"
+            aria-label="Open Content Piece 2 in lightbox"
           >
-            <img class="poster-img" src="REPLACE_POSTER_IMAGE_2.jpg" alt="Still frame from Clip 2" />
+            <img class="poster-img" src="REPLACE_CONTENT_POSTER_2.jpg" alt="Still frame from Content Piece 2" />
             <span class="play-btn" aria-hidden="true">&#9654;</span>
           </button>
-          <strong>Clip 2 Title</strong>
-          <p>Short note on format, hook, or destination.</p>
-          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_2/view" target="_blank" rel="noopener">
+          <strong>Content Piece 2</strong>
+          <p>Short note on destination, format, or campaign angle.</p>
+          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_CONTENT_DRIVE_ID_2/view" target="_blank" rel="noopener">
             Watch on Google Drive
           </a>
         </article>
@@ -245,44 +291,124 @@
           <button
             type="button"
             class="poster-btn"
-            data-src="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_3/preview"
-            data-view-url="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_3/view"
-            data-title="Clip 3 Title"
-            aria-label="Open Clip 3 in lightbox"
+            data-src="https://drive.google.com/file/d/REPLACE_CONTENT_DRIVE_ID_3/preview"
+            data-view-url="https://drive.google.com/file/d/REPLACE_CONTENT_DRIVE_ID_3/view"
+            data-title="Content Piece 3"
+            aria-label="Open Content Piece 3 in lightbox"
           >
-            <img class="poster-img" src="REPLACE_POSTER_IMAGE_3.jpg" alt="Still frame from Clip 3" />
+            <img class="poster-img" src="REPLACE_CONTENT_POSTER_3.jpg" alt="Still frame from Content Piece 3" />
             <span class="play-btn" aria-hidden="true">&#9654;</span>
           </button>
-          <strong>Clip 3 Title</strong>
-          <p>Short note on format, hook, or destination.</p>
-          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_3/view" target="_blank" rel="noopener">
+          <strong>Content Piece 3</strong>
+          <p>Short note on destination, format, or campaign angle.</p>
+          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_CONTENT_DRIVE_ID_3/view" target="_blank" rel="noopener">
             Watch on Google Drive
           </a>
         </article>
       </div>
     </section>
 
-    <section id="audiences">
-      <h2>Who It's For</h2>
+    <section id="ugc">
+      <div class="eyebrow">Portfolio 02</div>
+      <h2>UGC Portfolio</h2>
+      <p>Direct-response hooks, product demos, and native ads built for paid and organic testing.</p>
       <div class="grid-3">
-        <div class="card">
-          <h3>Brands</h3>
-          <p>Native UGC hooks, product demos, and usage rights ready for paid or organic social.</p>
-        </div>
-        <div class="card">
-          <h3>Tourism Boards</h3>
-          <p>Culturally grounded itineraries, neighborhood spotlights, and press-trip coverage.</p>
-        </div>
-        <div class="card">
-          <h3>Travelers</h3>
-          <p>Practical guides, packing notes, and real-world trip context without tab hunting.</p>
-        </div>
+        <article class="card">
+          <button
+            type="button"
+            class="poster-btn"
+            data-src="https://drive.google.com/file/d/REPLACE_UGC_DRIVE_ID_1/preview"
+            data-view-url="https://drive.google.com/file/d/REPLACE_UGC_DRIVE_ID_1/view"
+            data-title="UGC Spot 1"
+            aria-label="Open UGC Spot 1 in lightbox"
+          >
+            <img class="poster-img" src="REPLACE_UGC_POSTER_1.jpg" alt="Still frame from UGC Spot 1" />
+            <span class="play-btn" aria-hidden="true">&#9654;</span>
+          </button>
+          <strong>UGC Spot 1</strong>
+          <p>Hook style, product category, and deliverable notes.</p>
+          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_UGC_DRIVE_ID_1/view" target="_blank" rel="noopener">
+            Watch on Google Drive
+          </a>
+        </article>
+
+        <article class="card">
+          <button
+            type="button"
+            class="poster-btn"
+            data-src="https://drive.google.com/file/d/REPLACE_UGC_DRIVE_ID_2/preview"
+            data-view-url="https://drive.google.com/file/d/REPLACE_UGC_DRIVE_ID_2/view"
+            data-title="UGC Spot 2"
+            aria-label="Open UGC Spot 2 in lightbox"
+          >
+            <img class="poster-img" src="REPLACE_UGC_POSTER_2.jpg" alt="Still frame from UGC Spot 2" />
+            <span class="play-btn" aria-hidden="true">&#9654;</span>
+          </button>
+          <strong>UGC Spot 2</strong>
+          <p>Hook style, product category, and deliverable notes.</p>
+          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_UGC_DRIVE_ID_2/view" target="_blank" rel="noopener">
+            Watch on Google Drive
+          </a>
+        </article>
+
+        <article class="card">
+          <button
+            type="button"
+            class="poster-btn"
+            data-src="https://drive.google.com/file/d/REPLACE_UGC_DRIVE_ID_3/preview"
+            data-view-url="https://drive.google.com/file/d/REPLACE_UGC_DRIVE_ID_3/view"
+            data-title="UGC Spot 3"
+            aria-label="Open UGC Spot 3 in lightbox"
+          >
+            <img class="poster-img" src="REPLACE_UGC_POSTER_3.jpg" alt="Still frame from UGC Spot 3" />
+            <span class="play-btn" aria-hidden="true">&#9654;</span>
+          </button>
+          <strong>UGC Spot 3</strong>
+          <p>Hook style, product category, and deliverable notes.</p>
+          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_UGC_DRIVE_ID_3/view" target="_blank" rel="noopener">
+            Watch on Google Drive
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="writing">
+      <div class="eyebrow">Portfolio 03</div>
+      <h2>Writing Portfolio</h2>
+      <p>Articles, itineraries, campaign copy, and cultural essays—link to live publications or Drive docs.</p>
+      <div class="grid-3">
+        <article class="card">
+          <div class="meta">Pittsburgh Review of Books</div>
+          <h3>Everything is a Little Bit Grey</h3>
+          <p>One-sentence summary of the angle, audience, or format.</p>
+          <a class="fallback-link" href="https://pghrev.com/everything-is-a-little-bit-grey/" target="_blank" rel="noopener">
+            Read Article &rarr;
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="meta">The Pittsburgh Jewish Chronicle</div>
+          <h3>Voices of European Jewry: Helsinki Finland</h3>
+          <p>One-sentence summary of the angle, audience, or format.</p>
+          <a class="fallback-link" href="https://jewishchronicle.timesofisrael.com/voices-of-european-jewry-helsinki-finland/" target="_blank" rel="noopener">
+            Read Article &rarr;
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="meta">The Renaissance Traveler</div>
+          <h3>A Train Lover’s Guide to New England</h3>
+          <p>One-sentence summary of the angle, audience, or format.</p>
+          <a class="fallback-link" href="https://therenaissancetraveler.com/a-train-lovers-guide-to-new-england/" target="_blank" rel="noopener">
+            Read Article &rarr;
+          </a>
+        </article>
       </div>
     </section>
 
     <section id="media-kit">
       <h2>Media Kit</h2>
-      <p>Rates, audience demographics, and deliverables live in one downloadable deck.</p>
+      <p>Rates, audience demographics, and deliverables in one downloadable PDF.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://drive.google.com/file/d/1y8xxlCcfFhBVPtqtmO-4NdFcN2ZvUs2Z/view?usp=sharing" target="_blank" rel="noopener">
           Download Media Kit
@@ -292,12 +418,12 @@
 
     <section id="about">
       <h2>About</h2>
-      <p>Add your bio, languages, home base, and past partner logos here.</p>
+      <p>Add your bio, languages, home base, and travel/UGC focus here.</p>
     </section>
   </main>
 
   <footer>
-    <p>&copy; <span id="year"></span> Madi Jackson · madijackson.com</p>
+    <p>&copy; <span id="year"></span> Madi Jackson &middot; madijackson.com</p>
   </footer>
 
   <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
