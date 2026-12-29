@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Madi Jackson — UGC &amp; Travel Storytelling</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text: #1b1b1b;
+      --muted: #5c5c5c;
+      --accent: #2f4858;
+      --border: #e5e2dc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav a { color: var(--text); text-decoration: none; font-size: 0.95rem; }
+    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    main { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.12; margin: 0 0 16px; }
+    h2 { font-size: 1.6rem; margin: 0 0 12px; }
+    p { color: var(--muted); margin: 0 0 14px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .btn {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: transparent; color: var(--accent); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .poster-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      padding: 0;
+      border: 0;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #141414;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+    .poster-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .play-btn {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      background: rgba(27, 27, 27, 0.82);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+    }
+    .fallback-link { font-size: 0.875rem; color: var(--accent); }
+    footer { padding: 40px 20px 64px; text-align: center; color: var(--muted); font-size: 0.9rem; }
+
+    /* Modal Lightbox */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 15, 15, 0.82);
+    }
+    .modal.is-open { display: flex; }
+    .modal-panel {
+      width: min(100%, 420px);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .modal-title { font-weight: 700; font-size: 1rem; margin: 0; }
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .modal-video-wrap {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #111;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .modal-video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a href="#top"><strong>Madi Jackson</strong></a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#audiences">Who It's For</a>
+        <a href="#media-kit">Media Kit</a>
+        <a href="#about">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section>
+      <h1>UGC &amp; destination storytelling built to convert.</h1>
+      <p>
+        Single-scroll portfolio for brands, tourism boards, and travelers—swap in your hero
+        positioning line here.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="REPLACE_GOOGLE_DRIVE_MEDIA_KIT_URL" target="_blank" rel="noopener">
+          Download Media Kit (PDF)
+        </a>
+        <a class="btn btn-secondary" href="#work">Watch Selected Clips</a>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2>Selected Clips</h2>
+      <p>
+        Add a poster image for each card (for example, <code>assets/clip-1.jpg</code>) and replace
+        each <code>FILE_ID</code>. Clicking opens a lightbox player; the link below stays as a backup.
+      </p>
+      <div class="grid-3">
+        <article class="card">
+          <button
+            type="button"
+            class="poster-btn"
+            data-src="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_1/preview"
+            data-view-url="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_1/view"
+            data-title="Clip 1 Title"
+            aria-label="Open Clip 1 in lightbox"
+          >
+            <img class="poster-img" src="REPLACE_POSTER_IMAGE_1.jpg" alt="Still frame from Clip 1" />
+            <span class="play-btn" aria-hidden="true">&#9654;</span>
+          </button>
+          <strong>Clip 1 Title</strong>
+          <p>Short note on format, hook, or destination.</p>
+          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_1/view" target="_blank" rel="noopener">
+            Watch on Google Drive
+          </a>
+        </article>
+
+        <article class="card">
+          <button
+            type="button"
+            class="poster-btn"
+            data-src="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_2/preview"
+            data-view-url="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_2/view"
+            data-title="Clip 2 Title"
+            aria-label="Open Clip 2 in lightbox"
+          >
+            <img class="poster-img" src="REPLACE_POSTER_IMAGE_2.jpg" alt="Still frame from Clip 2" />
+            <span class="play-btn" aria-hidden="true">&#9654;</span>
+          </button>
+          <strong>Clip 2 Title</strong>
+          <p>Short note on format, hook, or destination.</p>
+          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_2/view" target="_blank" rel="noopener">
+            Watch on Google Drive
+          </a>
+        </article>
+
+        <article class="card">
+          <button
+            type="button"
+            class="poster-btn"
+            data-src="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_3/preview"
+            data-view-url="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_3/view"
+            data-title="Clip 3 Title"
+            aria-label="Open Clip 3 in lightbox"
+          >
+            <img class="poster-img" src="REPLACE_POSTER_IMAGE_3.jpg" alt="Still frame from Clip 3" />
+            <span class="play-btn" aria-hidden="true">&#9654;</span>
+          </button>
+          <strong>Clip 3 Title</strong>
+          <p>Short note on format, hook, or destination.</p>
+          <a class="fallback-link" href="https://drive.google.com/file/d/REPLACE_DRIVE_FILE_ID_3/view" target="_blank" rel="noopener">
+            Watch on Google Drive
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="audiences">
+      <h2>Who It's For</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Brands</h3>
+          <p>Native UGC hooks, product demos, and usage rights ready for paid or organic social.</p>
+        </div>
+        <div class="card">
+          <h3>Tourism Boards</h3>
+          <p>Culturally grounded itineraries, neighborhood spotlights, and press-trip coverage.</p>
+        </div>
+        <div class="card">
+          <h3>Travelers</h3>
+          <p>Practical guides, packing notes, and real-world trip context without tab hunting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="media-kit">
+      <h2>Media Kit</h2>
+      <p>Rates, audience demographics, and deliverables live in one downloadable deck.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://drive.google.com/file/d/1y8xxlCcfFhBVPtqtmO-4NdFcN2ZvUs2Z/view?usp=sharing" target="_blank" rel="noopener">
+          Download Media Kit
+        </a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>Add your bio, languages, home base, and past partner logos here.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Madi Jackson · madijackson.com</p>
+  </footer>
+
+  <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 class="modal-title" id="modalTitle">Video Preview</h3>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Close video preview">&times;</button>
+      </div>
+      <div class="modal-video-wrap">
+        <iframe id="modalIframe" src="" title="Video preview" allow="autoplay" allowfullscreen></iframe>
+      </div>
+      <div class="modal-footer">
+        <a class="fallback-link" id="modalFallback" href="#" target="_blank" rel="noopener">
+          Watch on Google Drive
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const modal = document.getElementById("videoModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalIframe = document.getElementById("modalIframe");
+    const modalFallback = document.getElementById("modalFallback");
+    const modalClose = document.getElementById("modalClose");
+    let lastFocusedButton = null;
+
+    function openModal(btn) {
+      lastFocusedButton = btn;
+      modalTitle.textContent = btn.dataset.title || "Video Preview";
+      modalIframe.src = btn.dataset.src || "";
+      modalFallback.href = btn.dataset.viewUrl || "#";
+      modal.classList.add("is-open");
+      modalClose.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      modalIframe.src = "";
+      if (lastFocusedButton) {
+        lastFocusedButton.focus();
+        lastFocusedButton = null;
+      }
+    }
+
+    document.querySelectorAll(".poster-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openModal(btn));
+    });
+
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
